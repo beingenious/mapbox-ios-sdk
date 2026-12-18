@@ -387,10 +387,8 @@ typedef enum : NSUInteger {
             }
             case RMUserTrackingModeFollow:
             {
-                if ([CLLocationManager headingAvailable])
-                    _mapView.userTrackingMode = RMUserTrackingModeFollowWithHeading;
-                else
-                    _mapView.userTrackingMode = RMUserTrackingModeNone;
+                // This fork never reads the heading: it is treated as unavailable.
+                _mapView.userTrackingMode = RMUserTrackingModeNone;
 
                 break;
             }
